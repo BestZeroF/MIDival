@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/WeaponUpgradeNode.gd" id="1_weapon_upgrade_node"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_node"]
+size = Vector3(1.2, 1.5, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.36, 0.33, 0.3, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_base")
+top_radius = 0.45
+bottom_radius = 0.55
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
+shading_mode = 0
+albedo_color = Color(0.96, 0.74, 0.18, 1)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+material = SubResource("StandardMaterial3D_core")
+radius = 0.3
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[node name="WeaponUpgradeNode" type="StaticBody3D" groups=["interactables"]]
+script = ExtResource("1_weapon_upgrade_node")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_node")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="BaseMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="CoreMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("SphereMesh_core")

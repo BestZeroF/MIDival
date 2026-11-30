@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/EnemyBase.gd" id="1_enemy_base"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.35, 0.62, 0.28, 1)
+roughness = 0.85
+texture_filter = 0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.42
+height = 1.75
+radial_segments = 12
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_parry_flash"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.2, 0.85)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_parry_flash"]
+material = SubResource("StandardMaterial3D_parry_flash")
+radius = 0.35
+height = 0.7
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stun_stars"]
+shading_mode = 0
+albedo_color = Color(1, 0.88, 0.15, 1)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stun_stars"]
+material = SubResource("StandardMaterial3D_stun_stars")
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_attack"]
+size = Vector3(1.4, 1.4, 1.8)
+
+[node name="EnemyBase" type="CharacterBody3D" groups=["enemies"]]
+script = ExtResource("1_enemy_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="ParryFlashVFX" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.55)
+visible = false
+mesh = SubResource("SphereMesh_parry_flash")
+
+[node name="StunStarsVFX" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+visible = false
+mesh = SubResource("CylinderMesh_stun_stars")
+
+[node name="AttackArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+
+[node name="AttackCollision" type="CollisionShape3D" parent="AttackArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1)
+shape = SubResource("BoxShape3D_attack")

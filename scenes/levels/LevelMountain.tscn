@@ -1,0 +1,282 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/LevelMountain.gd" id="1_level_mountain"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WaveManager.tscn" id="2_wave_manager"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WeaponUpgradeNode.tscn" id="3_upgrade_node"]
+
+[sub_resource type="Environment" id="Environment_mountain"]
+background_mode = 1
+background_color = Color(0.62, 0.78, 0.92, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.78, 0.92, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.76, 0.86, 0.96, 1)
+fog_density = 0.008
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow"]
+albedo_color = Color(0.9, 0.94, 0.98, 1)
+roughness = 0.94
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_snow")
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(82, 8, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1, 8, 82)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hill"]
+albedo_color = Color(0.84, 0.9, 0.97, 1)
+roughness = 0.92
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hill"]
+material = SubResource("StandardMaterial3D_hill")
+top_radius = 4.2
+bottom_radius = 8.5
+height = 2.8
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hill"]
+height = 2.8
+radius = 7.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_river_ice"]
+transparency = 1
+albedo_color = Color(0.52, 0.84, 0.98, 0.76)
+roughness = 0.1
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_river"]
+size = Vector3(5.5, 1, 44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_river"]
+material = SubResource("StandardMaterial3D_river_ice")
+size = Vector3(5.5, 0.06, 44)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ice_rock"]
+albedo_color = Color(0.46, 0.82, 0.98, 1)
+metallic = 0.2
+roughness = 0.24
+texture_filter = 0
+
+[sub_resource type="PrismMesh" id="PrismMesh_ice_rock"]
+material = SubResource("StandardMaterial3D_ice_rock")
+size = Vector3(3.4, 4.6, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ice_rock"]
+size = Vector3(3, 4.2, 2.8)
+
+[node name="LevelMountain" type="Node3D"]
+script = ExtResource("1_level_mountain")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mountain")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 20, 0)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="GroundAndBorders" type="StaticBody3D" parent="."]
+
+[node name="GroundCollision" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="BorderNorth" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderSouth" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderEast" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="BorderWest" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="PlayerSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 8)
+
+[node name="SnowHillsContainer" type="Node3D" parent="."]
+
+[node name="SnowHillNorthEast" type="StaticBody3D" parent="SnowHillsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.8, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnowHillsContainer/SnowHillNorthEast"]
+shape = SubResource("CylinderShape3D_hill")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SnowHillsContainer/SnowHillNorthEast"]
+mesh = SubResource("CylinderMesh_hill")
+
+[node name="SnowHillNorthWest" type="StaticBody3D" parent="SnowHillsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.8, -26)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnowHillsContainer/SnowHillNorthWest"]
+shape = SubResource("CylinderShape3D_hill")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SnowHillsContainer/SnowHillNorthWest"]
+mesh = SubResource("CylinderMesh_hill")
+
+[node name="SnowHillSouthWest" type="StaticBody3D" parent="SnowHillsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.8, 27)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnowHillsContainer/SnowHillSouthWest"]
+shape = SubResource("CylinderShape3D_hill")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SnowHillsContainer/SnowHillSouthWest"]
+mesh = SubResource("CylinderMesh_hill")
+
+[node name="FrozenRiversContainer" type="Node3D" parent="."]
+
+[node name="FrozenRiverWest" type="Area3D" parent="FrozenRiversContainer"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, -15, 0, 0)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrozenRiversContainer/FrozenRiverWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_river")
+
+[node name="RiverIceMeshW" type="MeshInstance3D" parent="FrozenRiversContainer/FrozenRiverWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_river")
+
+[node name="FrozenRiverEast" type="Area3D" parent="FrozenRiversContainer"]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 15, 0, 0)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrozenRiversContainer/FrozenRiverEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_river")
+
+[node name="RiverIceMeshE" type="MeshInstance3D" parent="FrozenRiversContainer/FrozenRiverEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_river")
+
+[node name="IceRocksContainer" type="Node3D" parent="."]
+
+[node name="GiantIceRock_01" type="StaticBody3D" parent="IceRocksContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IceRocksContainer/GiantIceRock_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_ice_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IceRocksContainer/GiantIceRock_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("PrismMesh_ice_rock")
+
+[node name="GiantIceRock_02" type="StaticBody3D" parent="IceRocksContainer"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 8, 0, -11)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IceRocksContainer/GiantIceRock_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_ice_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IceRocksContainer/GiantIceRock_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("PrismMesh_ice_rock")
+
+[node name="GiantIceRock_03" type="StaticBody3D" parent="IceRocksContainer"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -21, 0, -14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IceRocksContainer/GiantIceRock_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_ice_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IceRocksContainer/GiantIceRock_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("PrismMesh_ice_rock")
+
+[node name="GiantIceRock_04" type="StaticBody3D" parent="IceRocksContainer"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 22, 0, 18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IceRocksContainer/GiantIceRock_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_ice_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IceRocksContainer/GiantIceRock_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("PrismMesh_ice_rock")
+
+[node name="InteractiveNodesContainer" type="Node3D" parent="."]
+
+[node name="SnowBerryBush_01" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="SnowBerryBush_02" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="SnowBerryBush_03" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -7)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="SnowBerryBush_04" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -8)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="SnowBerryBush_05" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 19)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="SnowBerryBush_06" parent="InteractiveNodesContainer" groups=["snow_bushes"] instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -21)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Montanas"
+
+[node name="MountainSpawnPoints" type="Node3D" parent="."]
+
+[node name="SpawnNorthPass" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -24)
+
+[node name="SpawnNorthEastRidge" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.2, -18)
+
+[node name="SpawnEastGlacier" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.2, 0)
+
+[node name="SpawnSouthEastSlope" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.2, 22)
+
+[node name="SpawnSouthPass" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 26)
+
+[node name="SpawnSouthWestRiver" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, 21)
+
+[node name="SpawnWestGlacier" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.2, 0)
+
+[node name="SpawnNorthWestSlope" type="Marker3D" parent="MountainSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.2, -19)
+
+[node name="WaveManager" parent="." instance=ExtResource("2_wave_manager")]
+bioma_nivel = "Montanas"
+iniciar_automaticamente = false

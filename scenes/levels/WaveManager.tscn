@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/WaveManager.gd" id="1_wave_manager"]
+
+[node name="WaveManager" type="Node3D"]
+script = ExtResource("1_wave_manager")
+
+[node name="EnemiesContainer" type="Node3D" parent="."]
+
+[node name="SpawnPointsContainer" type="Node3D" parent="."]

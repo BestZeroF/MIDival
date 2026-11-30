@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/PlayerBase.tscn" id="1_player_base_scene"]
+[ext_resource type="Script" path="res://scenes/player/KnightController.gd" id="2_knight_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knight"]
+albedo_color = Color(0.68, 0.74, 0.85, 1)
+metallic = 0.35
+roughness = 0.55
+texture_filter = 0
+
+[node name="KnightPlayer" instance=ExtResource("1_player_base_scene")]
+script = ExtResource("2_knight_script")
+
+[node name="BodyMesh" parent="VisualRoot" index="0"]
+material_override = SubResource("StandardMaterial3D_knight")

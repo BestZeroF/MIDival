@@ -1,0 +1,172 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/MuseumPodium.gd" id="1_mpod"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_col"]
+height = 1.2
+radius = 1.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_prox"]
+radius = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.36, 0.35, 0.39, 1)
+roughness = 0.92
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plinth"]
+material = SubResource("StandardMaterial3D_stone")
+top_radius = 1.08
+bottom_radius = 1.14
+height = 0.24
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_column"]
+material = SubResource("StandardMaterial3D_stone")
+top_radius = 0.88
+bottom_radius = 0.94
+height = 0.78
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+material = SubResource("StandardMaterial3D_stone")
+top_radius = 1.04
+bottom_radius = 0.92
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.95, 0.78, 0.24, 1)
+metallic = 0.65
+roughness = 0.32
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gold_ring_top"]
+material = SubResource("StandardMaterial3D_gold")
+top_radius = 1.08
+bottom_radius = 1.08
+height = 0.08
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gold_ring_bot"]
+material = SubResource("StandardMaterial3D_gold")
+top_radius = 1.17
+bottom_radius = 1.17
+height = 0.07
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_gold_plaque"]
+material = SubResource("StandardMaterial3D_gold")
+size = Vector3(0.56, 0.26, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crack"]
+albedo_color = Color(0.11, 0.11, 0.13, 1)
+roughness = 0.98
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_crack_tall"]
+material = SubResource("StandardMaterial3D_crack")
+size = Vector3(0.06, 0.56, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crack_diag"]
+material = SubResource("StandardMaterial3D_crack")
+size = Vector3(0.05, 0.38, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.35, 0.45, 0.85, 0.14)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+material = SubResource("StandardMaterial3D_beam")
+top_radius = 0.52
+bottom_radius = 1.05
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[node name="MuseumPodium" type="StaticBody3D" groups=["interactables"]]
+script = ExtResource("1_mpod")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_col")
+
+[node name="ProximityArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+
+[node name="ProximityCollision" type="CollisionShape3D" parent="ProximityArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_prox")
+
+[node name="PodiumVisuals" type="Node3D" parent="."]
+
+[node name="StoneBaseMesh" type="MeshInstance3D" parent="PodiumVisuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+mesh = SubResource("CylinderMesh_column")
+
+[node name="BasePlinthMesh" type="MeshInstance3D" parent="PodiumVisuals/StoneBaseMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49, 0)
+mesh = SubResource("CylinderMesh_plinth")
+
+[node name="TopCapitalMesh" type="MeshInstance3D" parent="PodiumVisuals/StoneBaseMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+mesh = SubResource("CylinderMesh_cap")
+
+[node name="VictoryGoldTrim" type="Node3D" parent="PodiumVisuals"]
+visible = false
+
+[node name="GoldCapitalRingMesh" type="MeshInstance3D" parent="PodiumVisuals/VictoryGoldTrim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+mesh = SubResource("CylinderMesh_gold_ring_top")
+
+[node name="GoldBaseRingMesh" type="MeshInstance3D" parent="PodiumVisuals/VictoryGoldTrim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_gold_ring_bot")
+
+[node name="GoldFrontPlaqueMesh" type="MeshInstance3D" parent="PodiumVisuals/VictoryGoldTrim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -0.93)
+mesh = SubResource("BoxMesh_gold_plaque")
+
+[node name="DefeatCracksRoot" type="Node3D" parent="PodiumVisuals"]
+
+[node name="CrackFrontMain" type="MeshInstance3D" parent="PodiumVisuals/DefeatCracksRoot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.14, 0.62, 0.91)
+mesh = SubResource("BoxMesh_crack_tall")
+
+[node name="CrackFrontBranch" type="MeshInstance3D" parent="PodiumVisuals/DefeatCracksRoot"]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, 0.08, 0.52, 0.91)
+mesh = SubResource("BoxMesh_crack_diag")
+
+[node name="CrackRearBranch" type="MeshInstance3D" parent="PodiumVisuals/DefeatCracksRoot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0.16, 0.68, -0.91)
+mesh = SubResource("BoxMesh_crack_diag")
+
+[node name="LightBeamMesh" type="MeshInstance3D" parent="PodiumVisuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+mesh = SubResource("CylinderMesh_beam")
+
+[node name="CharacterMannequinPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="MannequinBody" type="Node3D" parent="CharacterMannequinPivot"]
+
+[node name="PrimaryWeaponMount" type="Node3D" parent="CharacterMannequinPivot"]
+
+[node name="SecondaryWeaponMount" type="Node3D" parent="CharacterMannequinPivot"]
+
+[node name="FloatingLabel3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+billboard = 1
+texture_filter = 0
+text = "#run_000 | DERROTA | Ronda 1 | 0 XP"
+font_size = 28
+outline_size = 8

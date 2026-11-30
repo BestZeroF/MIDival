@@ -1,0 +1,385 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/LevelVolcano.gd" id="1_level_volcano"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WaveManager.tscn" id="2_wave_manager"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WeaponUpgradeNode.tscn" id="3_upgrade_node"]
+
+[sub_resource type="Environment" id="Environment_volcano"]
+background_mode = 1
+background_color = Color(0.16, 0.04, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.76, 0.28, 0.12, 1)
+ambient_light_energy = 0.78
+fog_enabled = true
+fog_light_color = Color(0.58, 0.16, 0.06, 1)
+fog_density = 0.014
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_basalt_floor"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_basalt_dark"]
+albedo_color = Color(0.14, 0.1, 0.1, 1)
+roughness = 0.96
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_basalt_floor"]
+material = SubResource("StandardMaterial3D_basalt_dark")
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(82, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1, 10, 82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lava_sea"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lava_sea"]
+shading_mode = 0
+albedo_color = Color(0.96, 0.28, 0.04, 1)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_lava_sea"]
+material = SubResource("StandardMaterial3D_lava_sea")
+size = Vector3(80, 0.25, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core_rock"]
+albedo_color = Color(0.22, 0.16, 0.15, 1)
+roughness = 0.92
+texture_filter = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_core"]
+height = 2.0
+radius = 10.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_core"]
+material = SubResource("StandardMaterial3D_core_rock")
+top_radius = 10.5
+bottom_radius = 11.8
+height = 2.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bridge"]
+size = Vector3(3, 1.4, 5.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bridge"]
+material = SubResource("StandardMaterial3D_core_rock")
+size = Vector3(3, 1.4, 5.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_destructible_plat"]
+albedo_color = Color(0.26, 0.2, 0.19, 1)
+roughness = 0.94
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_destructible_plat"]
+size = Vector3(9, 1.8, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_destructible_plat"]
+material = SubResource("StandardMaterial3D_destructible_plat")
+size = Vector3(9, 1.8, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obsidian_rock"]
+albedo_color = Color(0.18, 0.11, 0.12, 1)
+metallic = 0.18
+roughness = 0.42
+texture_filter = 0
+
+[sub_resource type="PrismMesh" id="PrismMesh_volcano_rock"]
+material = SubResource("StandardMaterial3D_obsidian_rock")
+size = Vector3(3.6, 5, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_volcano_rock"]
+size = Vector3(3.2, 4.6, 3)
+
+[node name="LevelVolcano" type="Node3D"]
+script = ExtResource("1_level_volcano")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_volcano")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 22, 0)
+light_color = Color(1, 0.62, 0.36, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="CalderaBordersAndBasalt" type="StaticBody3D" parent="."]
+
+[node name="BasaltFloorCollision" type="CollisionShape3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
+shape = SubResource("BoxShape3D_basalt_floor")
+
+[node name="BasaltFloorMesh" type="MeshInstance3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
+mesh = SubResource("BoxMesh_basalt_floor")
+
+[node name="BorderNorth" type="CollisionShape3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderSouth" type="CollisionShape3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderEast" type="CollisionShape3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="BorderWest" type="CollisionShape3D" parent="CalderaBordersAndBasalt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="LavaRiverArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LavaRiverArea"]
+shape = SubResource("BoxShape3D_lava_sea")
+
+[node name="LavaSurfaceMesh" type="MeshInstance3D" parent="LavaRiverArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("BoxMesh_lava_sea")
+
+[node name="CentralCorePlatform" type="StaticBody3D" parent="."]
+
+[node name="CoreCollision" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("CylinderShape3D_core")
+
+[node name="CoreMesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("CylinderMesh_core")
+
+[node name="BasaltBridgeNorth_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -12.5)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeNorth_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -12.5)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="BasaltBridgeSouth_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 12.5)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeSouth_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 12.5)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="BasaltBridgeNE_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 10.8, -0.7, -6.25)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeNE_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 10.8, -0.7, -6.25)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="BasaltBridgeSE_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 10.8, -0.7, 6.25)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeSE_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 10.8, -0.7, 6.25)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="BasaltBridgeSW_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -10.8, -0.7, 6.25)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeSW_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -10.8, -0.7, 6.25)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="BasaltBridgeNW_Col" type="CollisionShape3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -10.8, -0.7, -6.25)
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BasaltBridgeNW_Mesh" type="MeshInstance3D" parent="CentralCorePlatform"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -10.8, -0.7, -6.25)
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="PlayerSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 6.5)
+
+[node name="GiantVolcanoRocksContainer" type="Node3D" parent="."]
+
+[node name="GiantVolcanoRock_01" type="StaticBody3D" parent="GiantVolcanoRocksContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -6.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("BoxShape3D_volcano_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("PrismMesh_volcano_rock")
+
+[node name="GiantVolcanoRock_02" type="StaticBody3D" parent="GiantVolcanoRocksContainer"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 6.5, 0, -6.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("BoxShape3D_volcano_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("PrismMesh_volcano_rock")
+
+[node name="GiantVolcanoRock_03" type="StaticBody3D" parent="GiantVolcanoRocksContainer"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -25, -1.2, 22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("BoxShape3D_volcano_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("PrismMesh_volcano_rock")
+
+[node name="GiantVolcanoRock_04" type="StaticBody3D" parent="GiantVolcanoRocksContainer"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 25, -1.2, -22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("BoxShape3D_volcano_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GiantVolcanoRocksContainer/GiantVolcanoRock_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("PrismMesh_volcano_rock")
+
+[node name="DestructiblePlatformsContainer" type="Node3D" parent="."]
+
+[node name="DestructibleRockPlatform_01" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="DestructibleRockPlatform_02" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="DestructibleRockPlatform_03" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="DestructibleRockPlatform_04" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="DestructibleRockPlatform_05" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_05"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_05"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="DestructibleRockPlatform_06" type="StaticBody3D" parent="DestructiblePlatformsContainer" groups=["destructible_platforms"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_06"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_destructible_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DestructiblePlatformsContainer/DestructibleRockPlatform_06"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = SubResource("BoxMesh_destructible_plat")
+
+[node name="LavaGeysersContainer" type="Node3D" parent="."]
+
+[node name="LavaGeyser_01" type="Marker3D" parent="LavaGeysersContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2)
+
+[node name="LavaGeyser_02" type="Marker3D" parent="LavaGeysersContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -2)
+
+[node name="LavaGeyser_03" type="Marker3D" parent="LavaGeysersContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 5.5)
+
+[node name="LavaGeyser_04" type="Marker3D" parent="LavaGeysersContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
+
+[node name="InteractiveNodesContainer" type="Node3D" parent="."]
+
+[node name="VolcanoEmberBerry_01" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 2)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Volcan"
+
+[node name="VolcanoEmberBerry_02" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Volcan"
+
+[node name="VolcanoEmberBerry_03" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -8)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Volcan"
+
+[node name="VolcanoEmberBerry_04" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -8)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Volcan"
+
+[node name="VolcanoSpawnPoints" type="Node3D" parent="."]
+
+[node name="SpawnBridgeNorth" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -11.5)
+
+[node name="SpawnBridgeSouth" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 11.5)
+
+[node name="SpawnBridgeNE" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0.2, -5.6)
+
+[node name="SpawnBridgeSE" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0.2, 5.6)
+
+[node name="SpawnBridgeSW" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.2, 5.6)
+
+[node name="SpawnBridgeNW" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.2, -5.6)
+
+[node name="SpawnCoreEast" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.2, 0)
+
+[node name="SpawnCoreWest" type="Marker3D" parent="VolcanoSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.2, 0)
+
+[node name="WaveManager" parent="." instance=ExtResource("2_wave_manager")]
+bioma_nivel = "Volcan"
+iniciar_automaticamente = false

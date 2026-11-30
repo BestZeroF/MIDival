@@ -1,0 +1,535 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/MuseumScene.gd" id="1_museum_scene"]
+
+[sub_resource type="Environment" id="Environment_museum"]
+background_mode = 1
+background_color = Color(0.08, 0.07, 0.1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.56, 0.44, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.18, 0.15, 0.2, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone_floor"]
+albedo_color = Color(0.24, 0.24, 0.27, 1)
+roughness = 0.94
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(16, 0.5, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_stone_floor")
+size = Vector3(16, 0.5, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carpet"]
+albedo_color = Color(0.56, 0.12, 0.14, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_carpet"]
+material = SubResource("StandardMaterial3D_carpet")
+size = Vector3(3.2, 0.04, 37)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone_wall"]
+albedo_color = Color(0.28, 0.27, 0.31, 1)
+roughness = 0.94
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side_wall"]
+size = Vector3(0.8, 8, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side_wall"]
+material = SubResource("StandardMaterial3D_stone_wall")
+size = Vector3(0.8, 8, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_end_wall"]
+size = Vector3(16.8, 8, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_end_wall"]
+material = SubResource("StandardMaterial3D_stone_wall")
+size = Vector3(16.8, 8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_lectern"]
+albedo_color = Color(0.42, 0.26, 0.14, 1)
+roughness = 0.86
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lectern"]
+size = Vector3(0.9, 1.4, 0.9)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lectern_post"]
+material = SubResource("StandardMaterial3D_wood_lectern")
+top_radius = 0.18
+bottom_radius = 0.28
+height = 1.15
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_lectern_desk"]
+material = SubResource("StandardMaterial3D_wood_lectern")
+size = Vector3(0.82, 0.12, 0.58)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_empty_pedestal"]
+material = SubResource("StandardMaterial3D_stone_wall")
+top_radius = 0.95
+bottom_radius = 1.15
+height = 1.1
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_main"]
+bg_color = Color(0.09, 0.09, 0.12, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.82, 0.68, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_block"]
+bg_color = Color(0.14, 0.14, 0.19, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.44, 0.54, 1)
+
+[node name="MuseumScene" type="Node3D"]
+script = ExtResource("1_museum_scene")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_museum")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.906308, -0.298836, 0.298836, 0, 0.707107, 0.707107, -0.422618, -0.640856, 0.640856, 0, 9, 0)
+light_color = Color(0.95, 0.84, 0.68, 1)
+light_energy = 0.55
+shadow_enabled = false
+
+[node name="GalleryArchitecture" type="Node3D" parent="."]
+
+[node name="FloorBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -16)
+
+[node name="FloorCollision" type="CollisionShape3D" parent="GalleryArchitecture/FloorBody"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="GalleryArchitecture/FloorBody"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CarpetRunnerMesh" type="MeshInstance3D" parent="GalleryArchitecture/FloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = SubResource("BoxMesh_carpet")
+
+[node name="CeilingBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, -16)
+
+[node name="CeilingCollision" type="CollisionShape3D" parent="GalleryArchitecture/CeilingBody"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="CeilingMesh" type="MeshInstance3D" parent="GalleryArchitecture/CeilingBody"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="WestWallBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -16)
+
+[node name="WallCollision" type="CollisionShape3D" parent="GalleryArchitecture/WestWallBody"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="WallMesh" type="MeshInstance3D" parent="GalleryArchitecture/WestWallBody"]
+mesh = SubResource("BoxMesh_side_wall")
+
+[node name="EastWallBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -16)
+
+[node name="WallCollision" type="CollisionShape3D" parent="GalleryArchitecture/EastWallBody"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="WallMesh" type="MeshInstance3D" parent="GalleryArchitecture/EastWallBody"]
+mesh = SubResource("BoxMesh_side_wall")
+
+[node name="SouthEntranceWallBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 4.4)
+
+[node name="WallCollision" type="CollisionShape3D" parent="GalleryArchitecture/SouthEntranceWallBody"]
+shape = SubResource("BoxShape3D_end_wall")
+
+[node name="WallMesh" type="MeshInstance3D" parent="GalleryArchitecture/SouthEntranceWallBody"]
+mesh = SubResource("BoxMesh_end_wall")
+
+[node name="NorthEndWallBody" type="StaticBody3D" parent="GalleryArchitecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -36.4)
+
+[node name="WallCollision" type="CollisionShape3D" parent="GalleryArchitecture/NorthEndWallBody"]
+shape = SubResource("BoxShape3D_end_wall")
+
+[node name="WallMesh" type="MeshInstance3D" parent="GalleryArchitecture/NorthEndWallBody"]
+mesh = SubResource("BoxMesh_end_wall")
+
+[node name="ColumnsContainer" type="Node3D" parent="GalleryArchitecture"]
+
+[node name="TorchesContainer" type="Node3D" parent="GalleryArchitecture"]
+
+[node name="PlayerSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="SortingLectern" type="StaticBody3D" parent="." groups=["interactables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingLectern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_lectern")
+
+[node name="LecternStandMesh" type="MeshInstance3D" parent="SortingLectern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("CylinderMesh_lectern_post")
+
+[node name="LecternDeskMesh" type="MeshInstance3D" parent="SortingLectern"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 1.22, 0)
+mesh = SubResource("BoxMesh_lectern_desk")
+
+[node name="LecternLabel3D" type="Label3D" parent="SortingLectern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+billboard = 1
+texture_filter = 0
+modulate = Color(1, 0.9, 0.55, 1)
+text = "ATRIL DE REGISTROS
+[E] Alternar ordenamiento"
+font_size = 24
+outline_size = 8
+
+[node name="EmptyHallPedestal" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="PedestalMesh" type="MeshInstance3D" parent="EmptyHallPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("CylinderMesh_empty_pedestal")
+
+[node name="EmptyHallLabel3D" type="Label3D" parent="EmptyHallPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+texture_filter = 0
+modulate = Color(0.94, 0.88, 0.68, 1)
+text = "Aún no hay incursiones registradas en el Salón de la Fama"
+font_size = 32
+outline_size = 10
+
+[node name="PodiumsContainer" type="Node3D" parent="."]
+
+[node name="InspectionHUDLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopBarPanel" type="PanelContainer" parent="InspectionHUDLayer"]
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 820.0
+offset_bottom = 66.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_block")
+
+[node name="TopBarMargin" type="MarginContainer" parent="InspectionHUDLayer/TopBarPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="TopBarHBox" type="HBoxContainer" parent="InspectionHUDLayer/TopBarPanel/TopBarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SortModeStatusLabel" type="Label" parent="InspectionHUDLayer/TopBarPanel/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Salón de la Fama (0 incursiones) | Orden: Puntuación / XP Máxima"
+
+[node name="SortToggleButton" type="Button" parent="InspectionHUDLayer/TopBarPanel/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+text = "Alternar Orden (O)"
+
+[node name="PreviewDemoButton" type="Button" parent="InspectionHUDLayer/TopBarPanel/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+text = "Previsualizar Podios Demo"
+
+[node name="ReturnToMainMenuButton" type="Button" parent="InspectionHUDLayer/TopBarPanel/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+text = "Volver al Menú Principal"
+
+[node name="ProximityPromptLabel" type="Label" parent="InspectionHUDLayer"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -78.0
+offset_right = 220.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "[E] Inspeccionar incursión"
+
+[node name="InspectionPanel" type="PanelContainer" parent="InspectionHUDLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -275.0
+offset_right = 490.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_main")
+
+[node name="PanelMargin" type="MarginContainer" parent="InspectionHUDLayer/InspectionPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="MainVBox" type="VBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderHBox" type="HBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+
+[node name="RunTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+modulate = Color(1, 0.88, 0.45, 1)
+text = "REGISTRO DE INCURSIÓN #run_001"
+
+[node name="CloseInspectionButton" type="Button" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+text = "Cerrar (E / ESC)"
+
+[node name="BlocksHBox" type="HBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LeftColumnVBox" type="VBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="SummaryBlockPanel" type="PanelContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_block")
+
+[node name="SummaryMargin" type="MarginContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="SummaryVBox" type="VBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SummarySectionHeaderLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox"]
+layout_mode = 2
+modulate = Color(0.92, 0.82, 0.48, 1)
+text = "1. RESUMEN DE LA INCURSIÓN"
+
+[node name="ResultStatusLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox"]
+layout_mode = 2
+text = "VICTORIA - Ronda 10 completada"
+
+[node name="SummaryGrid" type="GridContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="MapTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "Mapa jugado:"
+
+[node name="MapValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "Bosque"
+
+[node name="DifficultyTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "Dificultad y mult. XP:"
+
+[node name="DifficultyValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "Fácil (1.00x XP)"
+
+[node name="DurationTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "Tiempo total:"
+
+[node name="DurationValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/SummaryBlockPanel/SummaryMargin/SummaryVBox/SummaryGrid"]
+layout_mode = 2
+text = "00:00 (0 s)"
+
+[node name="CharacterBlockPanel" type="PanelContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_block")
+
+[node name="CharacterMargin" type="MarginContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="CharacterVBox" type="VBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CharacterSectionHeaderLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox"]
+layout_mode = 2
+modulate = Color(0.92, 0.82, 0.48, 1)
+text = "2. PROGRESO DEL PERSONAJE"
+
+[node name="ProgressGrid" type="GridContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="ClassTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "Clase elegida:"
+
+[node name="ClassValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "Caballero"
+
+[node name="LevelTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "Nivel alcanzado:"
+
+[node name="LevelValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "Nivel 1"
+
+[node name="TotalXPTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "XP total acumulada:"
+
+[node name="TotalXPValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "0 XP"
+
+[node name="MaxComboTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "Combo máximo:"
+
+[node name="MaxComboValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/ProgressGrid"]
+layout_mode = 2
+text = "x0"
+
+[node name="FinalStatsSubtitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox"]
+layout_mode = 2
+modulate = Color(0.75, 0.82, 0.94, 1)
+text = "Estadísticas finales:"
+
+[node name="FinalStatsGrid" type="GridContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="MaxHealthTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "Vida máxima:"
+
+[node name="MaxHealthValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "100 HP"
+
+[node name="MaxStaminaTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "Energía máxima:"
+
+[node name="MaxStaminaValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "100"
+
+[node name="SpecialResourceTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "Maná máximo:"
+
+[node name="MaxManaValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "100"
+
+[node name="DamageMultTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "Multiplicador de daño:"
+
+[node name="DamageMultValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "1.00x"
+
+[node name="ExtraLivesTitleLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "Vidas extra usadas:"
+
+[node name="ExtraLivesValueLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/LeftColumnVBox/CharacterBlockPanel/CharacterMargin/CharacterVBox/FinalStatsGrid"]
+layout_mode = 2
+text = "0 / 2"
+
+[node name="ArsenalBlockPanel" type="PanelContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_block")
+
+[node name="ArsenalMargin" type="MarginContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="ArsenalVBox" type="VBoxContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ArsenalSectionHeaderLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin/ArsenalVBox"]
+layout_mode = 2
+modulate = Color(0.92, 0.82, 0.48, 1)
+text = "3. ARSENAL Y MEJORAS OBTENIDAS"
+
+[node name="PrimaryWeaponDetailLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin/ArsenalVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Arma Principal: Sin equipar"
+
+[node name="SecondaryWeaponDetailLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin/ArsenalVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Arma Secundaria: Sin equipar"
+
+[node name="SpellsHeaderLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin/ArsenalVBox"]
+layout_mode = 2
+modulate = Color(0.75, 0.82, 0.94, 1)
+text = "Hechizos temporales e insignias desbloqueadas:"
+
+[node name="SpellsBadgesGrid" type="GridContainer" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox/BlocksHBox/ArsenalBlockPanel/ArsenalMargin/ArsenalVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="FooterHintLabel" type="Label" parent="InspectionHUDLayer/InspectionPanel/PanelMargin/MainVBox"]
+layout_mode = 2
+modulate = Color(0.72, 0.74, 0.8, 1)
+horizontal_alignment = 1
+text = "Presiona [E], [ESC] o 'Cerrar' para volver a caminar por el Salón de la Fama"

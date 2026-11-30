@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exportaciones, instaladores y binarios pesados
+dist/
+build/
+*.exe
+*.pck
+*.x86_64
+*.TMP
+test_output.log

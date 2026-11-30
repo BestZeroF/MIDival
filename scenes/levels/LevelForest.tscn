@@ -1,0 +1,275 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/LevelForest.gd" id="1_level_forest"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WaveManager.tscn" id="2_wave_manager"]
+[ext_resource type="PackedScene" path="res://scenes/levels/WeaponUpgradeNode.tscn" id="3_upgrade_node"]
+
+[sub_resource type="Environment" id="Environment_forest"]
+background_mode = 1
+background_color = Color(0.46, 0.68, 0.86, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.68, 0.54, 1)
+ambient_light_energy = 0.68
+fog_enabled = true
+fog_light_color = Color(0.58, 0.72, 0.62, 1)
+fog_density = 0.006
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.24, 0.48, 0.2, 1)
+roughness = 0.95
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_grass")
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(82, 8, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1, 8, 82)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0.18, 0.52, 0.78, 1)
+roughness = 0.25
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pond"]
+material = SubResource("StandardMaterial3D_water")
+top_radius = 4.5
+bottom_radius = 4.5
+height = 0.06
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.38, 0.39, 0.42, 1)
+roughness = 0.92
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_cave_wall"]
+material = SubResource("StandardMaterial3D_stone")
+size = Vector3(1.2, 4.5, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cave_wall"]
+size = Vector3(1.2, 4.5, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cave_roof"]
+material = SubResource("StandardMaterial3D_stone")
+size = Vector3(7.4, 0.9, 8.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cave_roof"]
+size = Vector3(7.4, 0.9, 8.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hill"]
+albedo_color = Color(0.28, 0.52, 0.22, 1)
+roughness = 0.95
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hill"]
+material = SubResource("StandardMaterial3D_hill")
+top_radius = 3.5
+bottom_radius = 7.0
+height = 2.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hill"]
+height = 2.2
+radius = 6.2
+
+[node name="LevelForest" type="Node3D"]
+script = ExtResource("1_level_forest")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_forest")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 18, 0)
+light_color = Color(1, 0.96, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="GroundAndBorders" type="StaticBody3D" parent="."]
+
+[node name="GroundCollision" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="BorderNorth" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderSouth" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 40)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="BorderEast" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="BorderWest" type="CollisionShape3D" parent="GroundAndBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="PlayerSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 8)
+
+[node name="TreesContainer" type="Node3D" parent="."]
+
+[node name="HillsContainer" type="Node3D" parent="."]
+
+[node name="HillNorthEast" type="StaticBody3D" parent="HillsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0.6, -29)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HillsContainer/HillNorthEast"]
+shape = SubResource("CylinderShape3D_hill")
+
+[node name="HillMeshNE" type="MeshInstance3D" parent="HillsContainer/HillNorthEast"]
+mesh = SubResource("CylinderMesh_hill")
+
+[node name="HillSouthWest" type="StaticBody3D" parent="HillsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0.6, 27)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HillsContainer/HillSouthWest"]
+shape = SubResource("CylinderShape3D_hill")
+
+[node name="HillMeshSW" type="MeshInstance3D" parent="HillsContainer/HillSouthWest"]
+mesh = SubResource("CylinderMesh_hill")
+
+[node name="RuinsContainer" type="Node3D" parent="."]
+
+[node name="CaveStructure" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -18)
+
+[node name="CaveWallLeft" type="StaticBody3D" parent="CaveStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 2.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaveStructure/CaveWallLeft"]
+shape = SubResource("BoxShape3D_cave_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CaveStructure/CaveWallLeft"]
+mesh = SubResource("BoxMesh_cave_wall")
+
+[node name="CaveWallRight" type="StaticBody3D" parent="CaveStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaveStructure/CaveWallRight"]
+shape = SubResource("BoxShape3D_cave_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CaveStructure/CaveWallRight"]
+mesh = SubResource("BoxMesh_cave_wall")
+
+[node name="CaveWallBack" type="StaticBody3D" parent="CaveStructure"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.25, -3.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaveStructure/CaveWallBack"]
+shape = SubResource("BoxShape3D_cave_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CaveStructure/CaveWallBack"]
+mesh = SubResource("BoxMesh_cave_wall")
+
+[node name="CaveRoof" type="StaticBody3D" parent="CaveStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaveStructure/CaveRoof"]
+shape = SubResource("BoxShape3D_cave_roof")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CaveStructure/CaveRoof"]
+mesh = SubResource("BoxMesh_cave_roof")
+
+[node name="PondsContainer" type="Node3D" parent="."]
+
+[node name="ShallowPondWest" type="MeshInstance3D" parent="PondsContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.03, 4)
+mesh = SubResource("CylinderMesh_pond")
+
+[node name="ShallowPondSouth" type="MeshInstance3D" parent="PondsContainer"]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 0.8, 6, 0.03, 20)
+mesh = SubResource("CylinderMesh_pond")
+
+[node name="GnomeVillage" type="Node3D" parent="."]
+
+[node name="InteractiveNodesContainer" type="Node3D" parent="."]
+
+[node name="BerryBush_01" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="BerryBush_02" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 5)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="BerryBush_03" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -6)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="BerryBush_04" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 12)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="BerryBush_05" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -16)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="BerryBush_06" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -12)
+tipo_nodo = "BAYA_CURATIVA"
+bioma_visual = "Bosque"
+
+[node name="GoldenSapNode_01" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 0, 7.2)
+tipo_nodo = "MATERIAL_ARMA"
+bioma_visual = "Bosque"
+
+[node name="GoldenSapNode_02" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, -5.8)
+tipo_nodo = "MATERIAL_ARMA"
+bioma_visual = "Bosque"
+
+[node name="GoldenSapNode_03" parent="InteractiveNodesContainer" instance=ExtResource("3_upgrade_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -23.8)
+tipo_nodo = "MATERIAL_ARMA"
+bioma_visual = "Bosque"
+
+[node name="ForestSpawnPoints" type="Node3D" parent="."]
+
+[node name="SpawnRuinsNorth" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.2, -17)
+
+[node name="SpawnRuinsEast" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.2, -11)
+
+[node name="SpawnCaveEntrance" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -13)
+
+[node name="SpawnCaveWest" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.2, -6)
+
+[node name="SpawnGnomeVillageNorth" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.2, 13)
+
+[node name="SpawnGnomeVillageSouth" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.2, 24)
+
+[node name="SpawnWestPond" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.2, 12)
+
+[node name="SpawnSouthClearing" type="Marker3D" parent="ForestSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 23)
+
+[node name="WaveManager" parent="." instance=ExtResource("2_wave_manager")]
+bioma_nivel = "Bosque"
+iniciar_automaticamente = false
